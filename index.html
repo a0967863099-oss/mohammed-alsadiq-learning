@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d52">
+  <meta name="description" content="منصة محمد الصادق التعليمية للمرحلة المتوسطة وفق المنهج السعودي.">
+  <title>منصة محمد الصادق التعليمية</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <style>
+    :root{--navy:#102d52;--blue:#1e5a91;--gold:#d8b66a;--bg:#f3f6fa;--ink:#17263b;--muted:#63748a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+    header{background:linear-gradient(135deg,#102d52,#1d5484);color:white;padding:26px 18px 32px;border-radius:0 0 26px 26px}
+    .wrap{max-width:980px;margin:auto;padding:0 16px}.brand{display:flex;align-items:center;gap:14px}
+    .logo{width:58px;height:58px;border-radius:17px;background:#fff1;display:grid;place-items:center;border:1px solid #ffffff55;font-size:30px}
+    h1{font-size:clamp(22px,4vw,32px);margin:0}header p{margin:5px 0 0;color:#e2edf7}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    button,.btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-weight:bold;cursor:pointer}
+    .install{background:var(--gold);color:#17263b}.ghost{background:#ffffff18;color:white;border:1px solid #ffffff55}
+    main{padding:22px 0 44px}.welcome{background:white;border-radius:18px;padding:18px;margin-top:-8px;box-shadow:0 6px 24px #132b4610}
+    .welcome strong{color:var(--navy)}.section-title{margin:26px 0 12px;font-size:20px;color:var(--navy)}
+    .grades{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .grade{background:white;border:1px solid #e3eaf2;border-radius:16px;padding:17px 12px;text-align:center;cursor:pointer}
+    .grade.active{border:2px solid var(--blue);background:#edf5fc}.grade .num{font-size:26px;font-weight:bold;color:var(--blue)}
+    .grade b{display:block}.subtle{color:var(--muted);font-size:13px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.toolbar select,.toolbar input{font:inherit;border:1px solid #d7e0ea;background:white;border-radius:11px;padding:10px;min-width:150px}
+    .subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .subject{background:white;border:1px solid #e3eaf2;border-radius:15px;padding:15px;display:flex;gap:12px;align-items:center;text-align:right}
+    .subject .ico{width:44px;height:44px;border-radius:13px;background:#edf4fb;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+    .subject h3{margin:0;font-size:16px}.subject p{margin:2px 0 0;color:var(--muted);font-size:12px}
+    .notice{margin-top:18px;padding:14px;border-radius:14px;background:#fff8e8;border:1px solid #f1dfb6;color:#665326;font-size:13px}
+    .panel{background:white;border-radius:18px;padding:18px;margin-top:18px;display:none}.panel.show{display:block}
+    .panel h2{margin-top:0;color:var(--navy)}.panel ul{padding-right:22px}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+    @media(max-width:600px){.grades{gap:8px}.grade{padding:12px 5px}.subjects{grid-template-columns:1fr}.topline{align-items:flex-start}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">📚</div>
+        <div><h1>منصة محمد الصادق التعليمية</h1><p>بوابتك نحو التفوق والنجاح</p></div>
+      </div>
+      <button class="install" id="installBtn" hidden>＋ تثبيت التطبيق</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="welcome">
+    <strong>مرحباً بك في منصتك التعليمية</strong>
+    <div>اختر صفك الدراسي، ثم المادة والفصل للوصول إلى الدروس والملخصات والاختبارات.</div>
+    <div class="subtle">منصة تعليمية مستقلة للمرحلة المتوسطة – المملكة العربية السعودية.</div>
+  </section>
+
+  <h2 class="section-title">اختر الصف الدراسي</h2>
+  <section class="grades" aria-label="الصفوف الدراسية">
+    <button class="grade active" data-grade="1"><span class="num">١</span><b>الأول المتوسط</b></button>
+    <button class="grade" data-grade="2"><span class="num">٢</span><b>الثاني المتوسط</b></button>
+    <button class="grade" data-grade="3"><span class="num">٣</span><b>الثالث المتوسط</b></button>
+  </section>
+
+  <h2 class="section-title" id="subjectsTitle">مواد الصف الأول المتوسط</h2>
+  <div class="toolbar">
+    <select id="term" aria-label="الفصل الدراسي">
+      <option value="1">الفصل الدراسي الأول</option>
+      <option value="2">الفصل الدراسي الثاني</option>
+      <option value="3">الفصل الدراسي الثالث</option>
+    </select>
+    <input id="search" type="search" placeholder="ابحث عن مادة..." aria-label="البحث عن مادة">
+  </div>
+  <section class="subjects" id="subjects"></section>
+
+  <section class="panel" id="details">
+    <h2 id="detailTitle">المادة</h2>
+    <p id="detailText">اختر أحد أقسام المادة.</p>
+    <ul>
+      <li>شرح الدروس</li><li>ملخصات ومراجعات</li><li>أسئلة تدريبية</li><li>اختبارات إلكترونية</li>
+    </ul>
+    <div class="notice">سيُضاف المحتوى الدراسي التفصيلي بعد مراجعته ومطابقته للكتب الرسمية للعام الدراسي المعني.</div>
+    <button class="ghost" style="background:#eaf1f8;color:#173d63" id="closeDetails">إغلاق</button>
+  </section>
+
+  <div class="notice">
+    <b>تنويه مهم:</b> هذه نسخة تأسيسية للمنصة. لم تُدرج بعد جميع الكتب أو الشروحات أو الاختبارات الرسمية. يجب مراجعة المحتوى بحسب الطبعات والتحديثات المعتمدة من وزارة التعليم.
+  </div>
+</main>
+<footer>© منصة محمد الصادق التعليمية · محتوى تعليمي مستقل وليس تابعاً لوزارة التعليم</footer>
+<script>
+const subjects = [
+  ["لغتي الخالدة","📖"],["الرياضيات","➗"],["العلوم","🔬"],["الدراسات الإسلامية","🕌"],
+  ["الدراسات الاجتماعية","🌍"],["اللغة الإنجليزية","🔤"],["المهارات الرقمية","💻"],
+  ["المهارات الحياتية والأسرية","🤝"],["التربية الفنية","🎨"],["التربية البدنية","⚽"]
+];
+let selectedGrade = "1";
+const list = document.getElementById("subjects");
+function render(){
+  document.getElementById("subjectsTitle").textContent = `مواد الصف ${["الأول","الثاني","الثالث"][+selectedGrade-1]} المتوسط`;
+  const q = document.getElementById("search").value.trim();
+  list.innerHTML = "";
+  subjects.filter(s=>s[0].includes(q)).forEach(s=>{
+    const b=document.createElement("button"); b.className="subject";
+    b.innerHTML=`<span class="ico">${s[1]}</span><span><h3>${s[0]}</h3><p>الفصل الدراسي ${document.getElementById("term").selectedOptions[0].text.replace("الفصل الدراسي ","")}</p></span>`;
+    b.addEventListener("click",()=>{
+      document.getElementById("detailTitle").textContent=s[0];
+      document.getElementById("detailText").textContent=`الصف ${["الأول","الثاني","الثالث"][+selectedGrade-1]} المتوسط – ${document.getElementById("term").selectedOptions[0].text}`;
+      document.getElementById("details").classList.add("show");
+      document.getElementById("details").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    list.appendChild(b);
+  });
+}
+document.querySelectorAll(".grade").forEach(btn=>btn.addEventListener("click",()=>{
+  selectedGrade=btn.dataset.grade;
+  document.querySelectorAll(".grade").forEach(x=>x.classList.toggle("active",x===btn));render();
+}));
+document.getElementById("term").addEventListener("change",render);
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("closeDetails").addEventListener("click",()=>document.getElementById("details").classList.remove("show"));
+render();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let deferredPrompt;
+const installBtn=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false;});
+installBtn.addEventListener("click",async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; installBtn.hidden=true;
+});
+window.addEventListener("appinstalled",()=>{installBtn.hidden=true;});
+</script>
+</body>
+</html>
